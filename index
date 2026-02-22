@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DLC2026 - Azik AI Edition</title>
+    <style>
+        :root {
+            --neon-green: #00ff00;
+            --neon-blue: #00d4ff;
+            --dark-bg: #0a0a0a;
+            --card-bg: rgba(21, 21, 21, 0.9);
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--dark-bg);
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=2070&auto=format&fit=crop');
+            background-attachment: fixed; background-size: cover; color: white; margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- LOGIN --- */
+        #login-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); display: flex; justify-content: center; align-items: center; z-index: 1000;
+        }
+        .login-box {
+            background: var(--card-bg); padding: 40px; border-radius: 15px; text-align: center;
+            border: 2px solid var(--neon-green); box-shadow: 0 0 20px var(--neon-green);
+        }
+
+        /* --- AI SECTION --- */
+        .ai-search-container {
+            max-width: 900px; margin: 30px auto; text-align: center;
+            background: rgba(0,0,0,0.8); padding: 30px; border-radius: 20px;
+            border: 2px solid var(--neon-blue); box-shadow: 0 0 30px var(--neon-blue);
+        }
+        #ai-input {
+            width: 80%; padding: 15px; border: 1px solid var(--neon-blue);
+            background: #000; color: white; border-radius: 30px; outline: none;
+        }
+        .ai-btn {
+            margin-top: 15px; padding: 12px 30px; background: var(--neon-blue);
+            color: black; font-weight: bold; border-radius: 30px; border: none; cursor: pointer;
+        }
+        #ai-text-response {
+            margin-top: 25px; font-size: 18px; color: var(--neon-green); line-height: 1.6;
+        }
+        #ai-video-response {
+            margin-top: 20px; display: none; border: 2px solid var(--neon-green); border-radius: 10px;
+        }
+
+        /* --- ASOSIY --- */
+        #main-content { display: none; padding: 20px; }
+        header { text-align: center; padding: 20px; font-size: 30px; color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+
+        /* --- TOP 10 GRID --- */
+        .players-section { margin-top: 30px; }
+        .players-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 20px; 
+            margin-top: 20px; 
+        }
+        .player-card { 
+            background: var(--card-bg); 
+            border-radius: 10px; 
+            text-align: center; 
+            border-bottom: 4px solid var(--neon-blue); 
+            transition: 0.3s;
+            overflow: hidden;
+        }
+        .player-card:hover { transform: translateY(-10px); box-shadow: 0 0 15px var(--neon-blue); }
+        .player-card img { width: 100%; height: 250px; object-fit: cover; }
+        .player-card p { padding: 10px; font-weight: bold; font-size: 18px; color: var(--neon-blue); }
+
+        /* --- DOWNLOAD FOOTER --- */
+        .download-footer { text-align: center; padding: 40px; border-top: 2px solid var(--neon-green); margin-top: 50px; }
+        .dlc-btn { padding: 20px 40px; background: var(--neon-green); color: black; font-weight: bold; border-radius: 50px; text-decoration: none; display: inline-block; cursor: pointer; border: none; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+    <div id="login-overlay">
+        <div class="login-box">
+            <h2>DLC2026 LOGIN</h2>
+            <input type="password" id="password" placeholder="Parol: 1234321">
+            <br><br>
+            <button onclick="checkLogin()" style="padding: 10px 30px; cursor:pointer;">KIRISH</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <header>DLC2026 FOOTBALL UNIVERSE</header>
+
+        <div class="ai-search-container">
+            <h3>🤖 AZIK SMART AI</h3>
+            <input type="text" id="ai-input" placeholder="Messi, Ronaldo yoki Dribling haqida so'rang...">
+            <br>
+            <button class="ai-btn" onclick="handleAI()">SAVOL BERISH</button>
+            <div id="ai-text-response">Salom Azik! Savolingizga matn va video orqali javob beraman.</div>
+            <div id="ai-video-response">
+                <iframe id="ai-iframe" width="100%" height="400" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="players-section">
+            <h2 style="text-align: center; color: var(--neon-green);">⭐ TOP 10 LEGENDALAR ⭐</h2>
+            <div class="players-grid">
+                <div class="player-card"><img src="https://www.gazeta.uz/media/img/2023/10/8delvR16987282973503_b.jpg"><p>1. Lionel Messi</p></div>
+                <div class="player-card"><img src="https://media.gettyimages.com/id/962792726/photo/kiev-ukraine-cristiano-ronaldo-of-real-madrid-poses-with-the-uefa-champions-league-trophy.jpg?s=612x612&w=gi&k=20&c=uq2ICI0hdF5kBgT54tNjF0HDTIU76bB0xObM2E10ocs="><p>2. C. Ronaldo</p></div>
+                <div class="player-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqB7FDPtVkzSizo8Lcpg6B0WVwjsNV5pkCeA&s"><p>3. M. Salah</p></div>
+                <div class="player-card"><img src="https://i.pinimg.com/564x/39/77/29/3977296cf4b1e2f2d42636c0f74c4ac5.jpg"><p>4. Kylian Mbappe</p></div>
+                <div class="player-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8Dy-6xF-BVNttu8SFPMUXfZiB5zMnhwFgSA&s"><p>5. Erling Haaland</p></div>
+                <div class="player-card"><img src="https://std.uz/images/news/neymarjrpsg.jpeg"><p>6. Neymar Jr</p></div>
+                <div class="player-card"><img src="https://cdn.beta.qalampir.uz/uploads/cv/f_r8sPfX6q9ZjmiQlSsuIu3z10W9ppdI.jpg"><p>7. Abdukodir Khusanov</p></div>
+                <div class="player-card"><img src="https://cdn.uza.uz/2024/06/05/10/48/dCXfx07jv4Q61P9187KYegtV3zMqWvdX_front.jpg"><p>8. Abbosbek Fayzullayev</p></div>
+                <div class="player-card"><img src="data:image/jpeg;base64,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"><p>9. Harry Kane</p></div>
+                <div class="player-card"><img src="https://www.shutterstock.com/editorial/image-editorial/MaT4I15bN9D2I1z7NDAzMDI=/kevin-de-bruyne-manchester-city-celebrates-scoring-440nw-12833303ct.jpg"><p>10. Kevin De Bruyne</p></div>
+            </div>
+        </div>
+
+        <div class="download-footer">
+            <button class="dlc-btn" onclick="alert('DLC 2026 yuklanmoqda, Azik!')">📥 DLC 2026 YUKLASH</button>
+        </div>
+    </div>
+
+    <script>
+        function checkLogin() {
+            if (document.getElementById("password").value === "1234321") {
+                document.getElementById("login-overlay").style.display = "none";
+                document.getElementById("main-content").style.display = "block";
+            } else { alert("Xato parol!"); }
+        }
+
+        function handleAI() {
+            const query = document.getElementById("ai-input").value.toLowerCase();
+            const textResp = document.getElementById("ai-text-response");
+            const videoDiv = document.getElementById("ai-video-response");
+            const iframe = document.getElementById("ai-iframe");
+
+            if (query.includes("messi")) {
+                textResp.innerHTML = "Lionel Messi - futbol afsonasi. Mana uning eng zo'r gollari to'plami, Azik!";
+                iframe.src = "https://www.youtube.com/embed/2uVAs9V_uUE";
+                videoDiv.style.display = "block";
+            } 
+            else if (query.includes("ronaldo")) {
+                textResp.innerHTML = "Cristiano Ronaldo - rekordlar qiroli. Uning daxshatli o'yinlarini ko'ring:";
+                iframe.src = "https://www.youtube.com/embed/70pS_m_p-eY";
+                videoDiv.style.display = "block";
+            }
+            else if (query.includes("dribling")) {
+                textResp.innerHTML = "Futbol sirlari: Dribling va fintlarni o'rganish uchun video darslik:";
+                iframe.src = "https://www.youtube.com/embed/Ssh8uU4uLpE";
+                videoDiv.style.display = "block";
+            }
+            else {
+                textResp.innerHTML = "Azik, bu mavzu bo'yicha ma'lumot topish uchun sizni YouTube'ga yo'naltiraman...";
+                window.open("https://www.youtube.com/results?search_query=" + query, "_blank");
+                videoDiv.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
